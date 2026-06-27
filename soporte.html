@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Panel de Soporte | R-Market</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+        :root {
+            --primary: #008060;
+            --primary-dark: #006E52;
+            --primary-light: #E3F1ED;
+            --text: #202223;
+            --text-sub: #6D7175;
+            --text-muted: #9CA3AF;
+            --border: #E1E3E5;
+            --border-light: #F1F2F3;
+            --surface: #FFFFFF;
+            --bg: #F6F6F7;
+            --error: #D72C0D;
+            --radius-sm: 6px;
+            --radius: 10px;
+            --shadow: 0 4px 24px rgba(32,34,35,.09);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo i { font-size: 22px; }
+
+        .support-title {
+            flex: 1;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .header-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .header-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+        }
+
+        .users-list {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 150px);
+            box-shadow: var(--shadow);
+        }
+
+        .users-list-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--primary-light);
+        }
+
+        .users-list-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .users-list-body {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .user-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: background .2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-item:hover {
+            background: var(--bg);
+        }
+
+        .user-item.active {
+            background: var(--primary-light);
+            border-left: 3px solid var(--primary);
+        }
+
+        .user-item-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .user-item-name {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .user-item-message {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-item-badge {
+            background: var(--error);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+
+        .chat-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 150px);
+            box-shadow: var(--shadow);
+        }
+
+        .chat-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--primary-light);
+        }
+
+        .chat-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .chat-header p {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin: 4px 0 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .message.sent {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 60%;
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            word-wrap: break-word;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message.received .message-bubble {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .message.sent .message-bubble {
+            background: var(--primary);
+            color: white;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 0 4px;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 13px;
+            resize: none;
+            max-height: 100px;
+        }
+
+        .chat-send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .chat-send-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .chat-send-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 300px 1fr;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .users-list {
+                display: none;
+                height: auto;
+            }
+
+            .chat-panel {
+                height: auto;
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                gap: 8px;
+                padding: 0 12px;
+            }
+
+            .logo {
+                font-size: 16px;
+                gap: 6px;
+            }
+
+            .support-title {
+                font-size: 14px;
+            }
+
+            .header-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .users-list {
+                height: calc(100vh - 120px);
+            }
+
+            .users-list-header {
+                padding: 12px;
+            }
+
+            .user-item {
+                padding: 10px 12px;
+            }
+
+            .user-item-name {
+                font-size: 12px;
+            }
+
+            .user-item-message {
+                font-size: 11px;
+            }
+
+            .chat-messages {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .message-bubble {
+                max-width: 70%;
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .chat-input-area {
+                padding: 12px;
+                gap: 6px;
+            }
+
+            .chat-input {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .chat-send-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 8px 10px;
+            }
+
+            .logo {
+                font-size: 14px;
+                gap: 4px;
+            }
+
+            .support-title {
+                flex: 1;
+                font-size: 12px;
+                width: 100%;
+            }
+
+            .header-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+                gap: 4px;
+            }
+
+            .container {
+                padding: 10px;
+                gap: 8px;
+            }
+
+            .users-list {
+                height: calc(100vh - 110px);
+            }
+
+            .user-item {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .user-item-name {
+                font-size: 11px;
+            }
+
+            .message-bubble {
+                max-width: 75%;
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
+            .chat-input-area {
+                padding: 10px;
+                gap: 5px;
+            }
+
+            .chat-input {
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
+            .chat-send-btn {
+                padding: 7px 10px;
+                font-size: 11px;
+                gap: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                gap: 4px;
+                padding: 6px 8px;
+                height: 50px;
+            }
+
+            .logo {
+                font-size: 13px;
+                gap: 3px;
+            }
+
+            .support-title {
+                font-size: 11px;
+            }
+
+            .header-btn {
+                padding: 5px 8px;
+                font-size: 10px;
+                gap: 3px;
+            }
+
+            .container {
+                padding: 8px;
+                gap: 6px;
+            }
+
+            .user-item {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+
+            .user-item-name {
+                font-size: 10px;
+            }
+
+            .message-bubble {
+                max-width: 80%;
+                padding: 6px 8px;
+                font-size: 10px;
+                border-radius: 6px;
+            }
+
+            .chat-input-area {
+                padding: 8px;
+                gap: 4px;
+            }
+
+            .chat-input {
+                padding: 6px 8px;
+                font-size: 10px;
+            }
+
+            .chat-send-btn {
+                padding: 6px 8px;
+                font-size: 10px;
+                gap: 3px;
+            }
+        }
+
+        /* ─── Dark Mode ─────────────────────────────── */
+        body.dark-mode {
+            --bg:           #0D1117;
+            --surface:      #161B22;
+            --border:       #30363D;
+            --border-light: #21262D;
+            --primary:      #2EA043;
+            --primary-dark: #238636;
+            --primary-light:#1B3A25;
+            --text:         #E6EDF3;
+            --text-sub:     #8B949E;
+            --text-muted:   #6E7681;
+            background: var(--bg);
+            color: var(--text);
+        }
+        body.dark-mode .header     { background: var(--surface); border-color: var(--border); }
+        body.dark-mode .users-list { background: var(--surface); border-color: var(--border); }
+        body.dark-mode .user-item  { border-color: var(--border); color: var(--text); }
+        body.dark-mode .user-item:hover { background: var(--border-light); }
+        body.dark-mode .user-item.active { background: var(--primary-light); }
+        body.dark-mode .chat-panel { background: var(--surface); border-color: var(--border); }
+        body.dark-mode .chat-header { background: var(--surface); border-color: var(--border); }
+        body.dark-mode .message-bubble.admin { background: var(--primary-light); color: var(--text); }
+        body.dark-mode .message-bubble.user  { background: var(--border-light); color: var(--text); }
+        body.dark-mode .chat-input-area { background: var(--surface); border-color: var(--border); }
+        body.dark-mode textarea {
+            background: var(--bg)!important;
+            color: var(--text)!important;
+            border-color: var(--border)!important;
+        }
+        body.dark-mode textarea::placeholder { color: var(--text-muted); }
+    </style>
+    <!-- Dark mode: se aplica antes de pintar para evitar flash -->
+    <script>if(localStorage.getItem('darkMode')==='true')document.documentElement.classList.add('dark-mode');</script>
+    <script>document.addEventListener('DOMContentLoaded',function(){if(localStorage.getItem('darkMode')==='true')document.body.classList.add('dark-mode');});</script>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-container">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-headset"></i>
+                <span>Soporte</span>
+            </a>
+            <div class="support-title">Panel de Atención al Cliente</div>
+            <button class="header-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Users List -->
+        <div class="users-list">
+            <div class="users-list-header">
+                <h3>👥 Conversaciones</h3>
+            </div>
+            <div class="users-list-body" id="usersList">
+                <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p style="margin-top: 8px;">Cargando...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="chat-panel">
+            <div class="chat-header">
+                <h3 id="chatUserName">Selecciona un usuario</h3>
+                <p id="chatUserEmail"></p>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="empty-state">
+                    <i class="fas fa-comments"></i>
+                    <p>Selecciona un usuario para ver sus mensajes</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="messageInput" placeholder="Escribe tu mensaje..." disabled>
+                <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                    Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUserId = null;
+        let users = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar sesión
+            const userToken = localStorage.getItem('userToken');
+            const userName = localStorage.getItem('userName');
+
+            if (!userToken) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            // Verificar que sea admin (paquito Rln)
+            if (userName !== 'paquito Rln') {
+                alert('Solo el usuario de soporte puede acceder a este panel');
+                window.location.href = '/index.html';
+                return;
+            }
+
+            // Cargar usuarios inmediatamente
+            loadUsers();
+
+            // Permitir enviar con Enter
+            document.getElementById('messageInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // Actualizar usuarios cada 3 segundos (ahora refresca automáticamente)
+            setInterval(() => {
+                if (!currentUserId) {
+                    // Si no hay usuario seleccionado, solo recargar la lista
+                    loadUsers();
+                }
+            }, 3000);
+        });
+
+        async function loadUsers() {
+            try {
+                const token = localStorage.getItem('userToken');
+                const response = await fetch('/api/chat/admin/users-list', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    users = data.data;
+                    displayUsers();
+                    
+                    // Si hay usuarios cargados y uno está seleccionado, recargar sus mensajes
+                    if (currentUserId && users.length > 0) {
+                        loadMessages(currentUserId);
+                    }
+                } else {
+                    console.error('Error loading users:', data.message);
+                    document.getElementById('usersList').innerHTML = `
+                        <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p style="margin-top: 8px;">Error: ${data.message}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('usersList').innerHTML = `
+                    <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p style="margin-top: 8px;">Error al cargar usuarios</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayUsers() {
+            const usersList = document.getElementById('usersList');
+
+            if (users.length === 0) {
+                usersList.innerHTML = `
+                    <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+                        <i class="fas fa-inbox"></i>
+                        <p style="margin-top: 8px;">No hay conversaciones</p>
+                    </div>
+                `;
+                return;
+            }
+
+            usersList.innerHTML = users.map(user => `
+                <div class="user-item ${currentUserId === user.UserId ? 'active' : ''}" onclick="selectUser(${user.UserId}, '${user.FullName}', '${user.Email}')">
+                    <div class="user-item-info">
+                        <div class="user-item-name">${user.FullName}</div>
+                        <div class="user-item-message">${user.LastMessage || 'Sin mensajes'}</div>
+                    </div>
+                    ${user.UnreadCount > 0 ? `<div class="user-item-badge">${user.UnreadCount}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        async function selectUser(userId, fullName, email) {
+            currentUserId = userId;
+
+            // Actualizar UI
+            document.getElementById('chatUserName').textContent = fullName;
+            document.getElementById('chatUserEmail').textContent = email;
+            document.getElementById('messageInput').disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+
+            // Actualizar lista
+            displayUsers();
+
+            // Cargar mensajes
+            loadMessages(userId);
+        }
+
+        async function loadMessages(userId) {
+            try {
+                const token = localStorage.getItem('userToken');
+                const response = await fetch(`/api/chat/admin/chat/${userId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    displayMessages(data.data);
+                } else {
+                    console.error('Error loading messages:', data.message);
+                    document.getElementById('chatMessages').innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p>Error al cargar mensajes</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                document.getElementById('chatMessages').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>Error al cargar mensajes</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayMessages(messages) {
+            const chatMessages = document.getElementById('chatMessages');
+            const supportUserId = localStorage.getItem('userId');
+
+            if (messages.length === 0) {
+                chatMessages.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comments"></i>
+                        <p>Inicia una conversación</p>
+                    </div>
+                `;
+                return;
+            }
+
+            chatMessages.innerHTML = messages.map(msg => {
+                const isSent = msg.SenderId === parseInt(supportUserId);
+                const time = new Date(msg.SentAt).toLocaleTimeString('es-ES', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+
+                return `
+                    <div class="message ${isSent ? 'sent' : 'received'}">
+                        <div class="message-bubble">${msg.Message}</div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Scroll al final
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+
+            if (!message || !currentUserId) return;
+
+            try {
+                const token = localStorage.getItem('userToken');
+                const response = await fetch('/api/chat/admin/message', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        receiverId: currentUserId,
+                        message: message
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    messageInput.value = '';
+                    messageInput.focus();
+                    
+                    // Recargar mensajes
+                    await loadMessages(currentUserId);
+                    
+                    // Recargar lista de usuarios para actualizar último mensaje
+                    loadUsers();
+                } else {
+                    alert('Error al enviar mensaje: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al enviar mensaje');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            window.location.href = '/login.html';
+        }
+    </script>
+</body>
+</html>

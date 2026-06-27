@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Iniciar Sesión | R-Market</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <!-- Dark mode: se aplica antes de pintar para evitar flash -->
+    <script>if(localStorage.getItem('darkMode')==='true')document.documentElement.classList.add('dark-mode');</script>
+    <style>
+        html.dark-mode body,
+        body.dark-mode {
+            background: #0D1117!important;
+            color: #E6EDF3!important;
+        }
+        html.dark-mode .form-container,
+        body.dark-mode .form-container {
+            background: #161B22!important;
+            border-color: #30363D!important;
+            box-shadow: 0 4px 24px rgba(0,0,0,.4)!important;
+        }
+        html.dark-mode .form-header h1,
+        html.dark-mode .form-header p,
+        body.dark-mode .form-header h1,
+        body.dark-mode .form-header p { color: #E6EDF3!important; }
+        html.dark-mode label,
+        body.dark-mode label { color: #C9D1D9!important; }
+        html.dark-mode input,
+        html.dark-mode select,
+        html.dark-mode textarea,
+        body.dark-mode input,
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background: #0D1117!important;
+            color: #E6EDF3!important;
+            border-color: #30363D!important;
+        }
+        html.dark-mode input::placeholder,
+        body.dark-mode input::placeholder { color: #6E7681!important; }
+        html.dark-mode .field-note,
+        body.dark-mode .field-note { color: #8B949E!important; }
+        html.dark-mode .footer-note,
+        body.dark-mode .footer-note { color: #6E7681!important; }
+        html.dark-mode a,
+        body.dark-mode a { color: #3FB950!important; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <div class="form-header">
+        <img src="CSS/image.png" alt="R-Market" class="brand-logo">
+        <h1>Iniciar sesión</h1>
+        <p>Accede a tu cuenta de R-Market</p>
+    </div>
+    <div class="form-body">
+        <form id="loginForm" novalidate>
+            <!-- Email o Teléfono -->
+            <div class="input-group">
+                <label><span> Correo electrónico o Teléfono</span><span class="required-star">*</span></label>
+                <input type="text" id="contacto" name="contacto" placeholder="Ej: usuario@dominio.com  o  +34 612345678" autocomplete="off" required>
+                <div class="field-note" id="contactoNote"></div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="input-group">
+                <label><span> Contraseña</span><span class="required-star">*</span></label>
+                <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+                <div class="field-note" id="passwordNote"></div>
+            </div>
+
+            <!-- Recordar sesión -->
+            <div class="checkbox-group">
+                <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    Recuérdame en esta computadora
+                </label>
+            </div>
+
+            <!-- Botón de envío -->
+            <button type="submit" class="btn-submit">Inicia sesión</button>
+            <div class="message-area" id="formMessage"></div>
+            
+            <!-- Links -->
+            <div class="auth-links">
+                <p class="forgot-link"><a href="#" id="forgotPasswordLink">¿Olvidaste tu contraseña?</a></p>
+                <p class="register-link">¿No tienes cuenta? <a href="formulario.html">Crear cuenta</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+  
+  <footer class="footer-note">&copy; 2026 R-Market. Todos los derechos reservados.</footer>
+
+<script src="JS/login.js"></script>
+</body>
+</html>

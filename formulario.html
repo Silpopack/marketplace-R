@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Formulario de Registro | Datos Personales</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <!-- Dark mode: se aplica antes de pintar para evitar flash -->
+    <script>if(localStorage.getItem('darkMode')==='true')document.documentElement.classList.add('dark-mode');</script>
+    <style>
+        html.dark-mode body,
+        body.dark-mode {
+            background: #0D1117!important;
+            color: #E6EDF3!important;
+        }
+        html.dark-mode .form-container,
+        body.dark-mode .form-container {
+            background: #161B22!important;
+            border-color: #30363D!important;
+            box-shadow: 0 4px 24px rgba(0,0,0,.4)!important;
+        }
+        html.dark-mode .form-header h1,
+        html.dark-mode .form-header p,
+        body.dark-mode .form-header h1,
+        body.dark-mode .form-header p { color: #E6EDF3!important; }
+        html.dark-mode label,
+        body.dark-mode label { color: #C9D1D9!important; }
+        html.dark-mode input,
+        html.dark-mode select,
+        html.dark-mode textarea,
+        body.dark-mode input,
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background: #0D1117!important;
+            color: #E6EDF3!important;
+            border-color: #30363D!important;
+        }
+        html.dark-mode input[type="date"],
+        body.dark-mode input[type="date"] { color-scheme: dark; }
+        html.dark-mode input::placeholder,
+        body.dark-mode input::placeholder { color: #6E7681!important; }
+        html.dark-mode .field-note,
+        body.dark-mode .field-note { color: #8B949E!important; }
+        html.dark-mode .footer-note,
+        body.dark-mode .footer-note { color: #6E7681!important; }
+        html.dark-mode a,
+        body.dark-mode a { color: #3FB950!important; }
+        html.dark-mode .checkbox-group label,
+        body.dark-mode .checkbox-group label { color: #C9D1D9!important; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <div class="form-header">
+        <img src="CSS/image.png" alt="R-Market" class="brand-logo">
+        <h1> Crear cuenta</h1>
+        <p>Completa tus datos personales</p>
+    </div>
+    <div class="form-body">
+        <form id="registroForm" novalidate>
+            <!-- Doble campo: Nombre y Apellido -->
+            <div class="double-row">
+                <div class="input-group">
+                    <label><span> Nombre</span><span class="required-star">*</span></label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Ana" autocomplete="given-name" required>
+                    <div class="field-note" id="nombreNote"></div>
+                </div>
+                <div class="input-group">
+                    <label><span> Apellido</span><span class="required-star">*</span></label>
+                    <input type="text" id="apellido" name="apellido" placeholder="Ej: Martínez" autocomplete="family-name" required>
+                    <div class="field-note" id="apellidoNote"></div>
+                </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="input-group">
+                <label><span> Contraseña</span><span class="required-star">*</span></label>
+                <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+                <div class="field-note" id="passwordNote">Mínimo 6 caracteres, al menos una letra y un número.</div>
+            </div>
+
+            <!-- Fecha de nacimiento -->
+            <div class="input-group">
+                <label><span> Fecha de nacimiento</span><span class="required-star">*</span></label>
+                <input type="date" id="fechaNac" name="fechaNacimiento" required>
+                <div class="field-note" id="fechaNote">Debes ser mayor a 17 años (opcionalmente verifica edad).</div>
+            </div>
+
+            <!-- Número de móvil o correo electrónico (campo flexible) -->
+            <div class="input-group">
+                <label><span> Número de móvil  o   Correo electrónico</span><span class="required-star">*</span></label>
+                <input type="text" id="movilCorreo" name="contacto" placeholder="Ej: +34 612345678  o  usuario@dominio.com" autocomplete="off" required>
+                <div class="field-note" id="contactoNote">Puedes ingresar un teléfono móvil (al menos 8 dígitos) o un email válido.</div>
+            </div>
+
+            <!-- Aceptación de términos y condiciones -->
+            <div class="checkbox-group">
+                <label class="terms-label">
+                    <input type="checkbox" id="acceptTerms" name="acceptTerms">
+                    Acepto los <a href="#" target="_blank" rel="noopener">términos y condiciones</a><span class="required-star">*</span>
+                </label>
+                <div class="field-note" id="termsNote"></div>
+            </div>
+
+            <!-- Botón de envío -->
+            <button type="submit" class="btn-submit">Registrarse</button>
+            <div class="message-area" id="formMessage"></div>
+            <p class="login-link">¿Ya tienes cuenta? <a href="/login.html">Inicia sesión</a></p>
+        </form>
+    </div>
+</div>
+  
+  <footer class="footer-note">&copy; 2026 R-Market. Todos los derechos reservados.</footer>
+
+<script src="JS/formulario.js"></script>
+</body>
+</html>
